@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEYON - Dur bi', daha neler var!</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--navy:#101e35;
+--gold:#ffb629;
+--white:#ffffff;
+}
+body{
+margin:0;
+background:#f2f4f8;
+color:#101e35;
+font-family:Arial,sans-serif;
+}
+header{
+background:var(--navy);
+padding:32px 15px;
+text-align:center;
+color:white;
+}
+.logo{
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:62px;
+font-weight:900;
+letter-spacing:-4px;
+}
+.globe{
+width:48px;
+height:48px;
+border:3px solid var(--gold);
+border-radius:50%;
+position:relative;
+margin:0 5px;
+box-shadow:0 0 20px #ffb62955;
+}
+.globe:before{
+content:"";
+position:absolute;
+inset:0;
+border:2px solid var(--gold);
+border-radius:50%;
+animation:spin 3s linear infinite;
+}
+.globe:after{
+content:"";
+position:absolute;
+inset:30% 0;
+border-top:2px solid var(--gold);
+border-bottom:2px solid var(--gold);
+border-radius:50%;
+}
+.orbit{
+position:absolute;
+inset:-7px;
+border:2px solid transparent;
+border-top-color:white;
+border-radius:50%;
+animation:orbit 2s linear infinite;
+}
+@keyframes spin{
+0%,100%{transform:scaleX(.15)}
+50%{transform:scaleX(1)}
+}
+@keyframes orbit{
+to{transform:rotate(360deg)}
+}
+.slogan{
+color:var(--gold);
+font-size:16px;
+margin-top:10px;
+}
+nav{
+display:flex;
+overflow:auto;
+background:white;
+position:sticky;
+top:0;
+z-index:20;
+box-shadow:0 2px 12px #0001;
+}
+nav button{
+padding:18px;
+background:none;
+border:0;
+color:var(--navy);
+font-weight:bold;
+white-space:nowrap;
+cursor:pointer;
+}
+nav button.active{
+border-bottom:4px solid var(--gold);
+}
+.ticker{
+background:var(--gold);
+padding:12px 16px;
+font-size:13px;
+font-weight:bold;
+}
+main{
+max-width:1150px;
+margin:auto;
+padding:16px;
+}
+.hero{
+position:relative;
+height:350px;
+border-radius:18px;
+overflow:hidden;
+background:linear-gradient(135deg,#101e35,#395477);
+}
+.hero img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.hero-text{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:25px;
+color:white;
+background:linear-gradient(transparent,#071020);
+}
+.tag{
+color:var(--gold);
+font-size:12px;
+font-weight:bold;
+letter-spacing:1px;
+}
+h1{
+font-size:30px;
+margin:12px 0;
+}
+h2{
+font-size:22px;
+border-left:5px solid var(--gold);
+padding-left:12px;
+}
+.search{
+width:100%;
+padding:15px;
+border:1px solid #dce1e8;
+border-radius:12px;
+margin:20px 0 5px;
+font-size:16px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:14px;
+}
+article{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 4px 16px #0001;
+cursor:pointer;
+}
+article img{
+width:100%;
+height:145px;
+object-fit:cover;
+background:#263c5b;
+}
+.content{padding:14px}
+.category{
+font-size:11px;
+font-weight:bold;
+color:#946000;
+text-transform:uppercase;
+}
+h3{
+font-size:17px;
+line-height:1.4;
+margin:9px 0;
+}
+small{color:#687385}
+.poll{
+margin:25px 0;
+padding:22px;
+border-radius:16px;
+background:var(--navy);
+color:white;
+}
+.poll button{
+display:block;
+width:100%;
+padding:13px;
+margin-top:10px;
+border:1px solid #526078;
+background:#23344e;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+.poll button.chosen{
+background:var(--gold);
+color:var(--navy);
+}
+.ad{
+border:1px dashed #aab4c2;
+padding:30px;
+text-align:center;
+color:#788497;
+border-radius:12px;
+font-size:12px;
+}
+footer{
+background:var(--navy);
+color:white;
+text-align:center;
+padding:35px 15px;
+margin-top:25px;
+}
+dialog{
+width:90%;
+max-width:550px;
+border:0;
+border-radius:18px;
+padding:25px;
+color:var(--navy);
+}
+dialog::backdrop{background:#000a}
+dialog p{line-height:1.8}
+.close{
+background:var(--navy);
+color:white;
+padding:12px 20px;
+border:0;
+border-radius:8px;
+}
+@media(min-width:800px){
+.grid{grid-template-columns:repeat(3,1fr)}
+.hero{height:450px}
+article img{height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+.globe:before,.orbit{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+NEY<span class="globe"><span class="orbit"></span></span>N
+</div>
+<div class="slogan">Dur bi', daha neler var!</div>
+</header>
+
+<nav id="menu"></nav>
+
+<div class="ticker">
+NEYON • Yeni nesil medya ve keşif platformu
+</div>
+
+<main>
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&auto=format&fit=crop" alt="Uzaydan Dünya">
+<div class="hero-text">
+<div class="tag">NEYON KEŞFET</div>
+<h1>Dünya sandığından daha ilginç.</h1>
+<p>Merak et. Keşfet. Gündemi yakala.</p>
+</div>
+</section>
+
+<input class="search" id="search" placeholder="Bugün neyi merak ediyorsun?">
+
+<h2 id="heading">Keşfet</h2>
+<div class="grid" id="feed"></div>
+
+<section class="poll">
+<div class="tag">NEYON SORUYOR</div>
+<h3>En çok hangi içerikleri görmek istersin?</h3>
+<button onclick="vote(this)">Gündem ve haberler</button>
+<button onclick="vote(this)">Bilim ve teknoloji</button>
+<button onclick="vote(this)">Gizem ve ilginç bilgiler</button>
+<button onclick="vote(this)">Spor ve eğlence</button>
+<p id="voteResult"></p>
+</section>
+
+<div class="ad">GELECEKTEKİ REKLAM ALANI</div>
+<p><small>NEYON deneme sürümüdür. İçerikler temsilidir.</small></p>
+</main>
+
+<dialog id="detail">
+<div class="category" id="detailCat"></div>
+<h2 id="detailTitle"></h2>
+<p id="detailText"></p>
+<button class="close" onclick="document.getElementById('detail').close()">Kapat</button>
+</dialog>
+
+<footer>
+<h2 style="border:0;padding:0;color:#ffb629">NEYON</h2>
+<p>Dur bi', daha neler var!</p>
+<small style="color:#ccc">© 2026 NEYON</small>
+</footer>
+
+<script>
+const posts=[
+{
+cat:"Teknoloji",
+title:"Yapay zekâ ile değişen dünya",
+img:"photo-1677442136019-21780ecad995",
+text:"Yapay zekâ, eğitimden üretime kadar birçok alanda yeni olanaklar sunuyor. NEYON teknoloji bölümünde bu gelişmeleri inceleyeceğiz."
+},
+{
+cat:"Gündem",
+title:"Dünyaya farklı bir açıdan bak",
+img:"photo-1446776811953-b23d57bd21aa",
+text:"Türkiye ve dünyadan doğrulanmış haberler bu bölümde yayımlanacak."
+},
+{
+cat:"Spor",
+title:"Spor dünyasının nabzı",
+img:"photo-1574629810360-7efbbe195018",
+text:"Spor haberleri, karşılaşmalar ve değerlendirmeler yakında burada."
+},
+{
+cat:"Trend",
+title:"İnternetin konuştuğu konular",
+img:"photo-1611162617474-5b21e879e113",
+text:"Sosyal medya trendleri ve popüler kültür içeriklerini burada keşfedebileceksin."
+},
+{
+cat:"Oyun",
+title:"Oyun dünyasında keşfe çık",
+img:"photo-1511512578047-dfb367046420",
+text:"Oyun incelemeleri, bulmacalar ve eğlenceli içerikler."
+},
+{
+cat:"Merak",
+title:"Evrenin bilinmeyenleri",
+img:"photo-1462331940025-496dfbfc7564",
+text:"Uzay, bilim ve dünyamız hakkında ilginç bilgiler NEYON'da."
+}
+];
+
+const cats=["Keşfet","Gündem","Trend","Spor","Teknoloji","Oyun","Merak","Video"];
+let selected="Keşfet";
+
+function render(){
+const q=document.getElementById("search").value.toLocaleLowerCase("tr");
+document.getElementById("heading").textContent=selected;
+document.getElementById("menu").innerHTML=cats.map(c=>`<button class="${selected===c?'active':''}" onclick="selectCat('${c}')">${c}</button>`).join("");
+
+const filtered=posts.map((p,i)=>({...p,i})).filter(p=>(selected==="Keşfet"||p.cat===selected)&&(p.title+" "+p.cat).toLocaleLowerCase("tr").includes(q));
+
+document.getElementById("feed").innerHTML=filtered.map(p=>`
+<article tabindex="0" role="button" onclick="openPost(${p.i})" onkeydown="if(event.key==='Enter')openPost(${p.i})">
+<img loading="lazy" src="https://images.unsplash.com/${p.img}?w=600&auto=format&fit=crop" alt="${p.cat}">
+<div class="content">
+<div class="category">${p.cat}</div>
+<h3>${p.title}</h3>
+<small>NEYON • Örnek içerik</small>
+</div>
+</article>
+`).join("")||"<p>Bu bölümde henüz içerik bulunmuyor.</p>";
+}
+
+function selectCat(c){
+selected=c;
+render();
+}
+
+function openPost(i){
+const p=posts[i];
+document.getElementById("detailCat").textContent=p.cat;
+document.getElementById("detailTitle").textContent=p.title;
+document.getElementById("detailText").textContent=p.text;
+document.getElementById("detail").showModal();
+}
+
+function vote(button){
+document.querySelectorAll(".poll button").forEach(b=>b.classList.remove("chosen"));
+button.classList.add("chosen");
+document.getElementById("voteResult").textContent="Tercihin: "+button.textContent+" — Teşekkürler!";
+}
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
